@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselProgramlamaOdev2.RenkSeciciPage"
+             Title="Renk Seçici"
+             BackgroundColor="#0F766E">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20" VerticalOptions="Center">
+
+            <!-- Beyaz Kontrol Kartı (Arka plan hangi renk olursa olsun okunabilirliği korur) -->
+            <Border BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 22"
+                    Padding="22">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,6" Radius="16" Opacity="0.2" />
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="18">
+
+                    <Label Text="RGB Renk Oluşturucu"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A"
+                           HorizontalTextAlignment="Center" />
+
+                    <!-- Kırmızı (Red) Slider -->
+                    <VerticalStackLayout Spacing="4">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Kırmızı (Red)" FontSize="14" FontAttributes="Bold" TextColor="#DC2626" />
+                            <Label x:Name="lblKirmizi" Grid.Column="1" Text="15" FontSize="15" FontAttributes="Bold" TextColor="#DC2626" />
+                        </Grid>
+                        <Slider x:Name="sliderKirmizi"
+                                Minimum="0"
+                                Maximum="255"
+                                Value="15"
+                                MinimumTrackColor="#DC2626"
+                                ThumbColor="#DC2626"
+                                ValueChanged="OnRenkDegisti" />
+                    </VerticalStackLayout>
+
+                    <!-- Yeşil (Green) Slider -->
+                    <VerticalStackLayout Spacing="4">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Yeşil (Green)" FontSize="14" FontAttributes="Bold" TextColor="#16A34A" />
+                            <Label x:Name="lblYesil" Grid.Column="1" Text="118" FontSize="15" FontAttributes="Bold" TextColor="#16A34A" />
+                        </Grid>
+                        <Slider x:Name="sliderYesil"
+                                Minimum="0"
+                                Maximum="255"
+                                Value="118"
+                                MinimumTrackColor="#16A34A"
+                                ThumbColor="#16A34A"
+                                ValueChanged="OnRenkDegisti" />
+                    </VerticalStackLayout>
+
+                    <!-- Mavi (Blue) Slider -->
+                    <VerticalStackLayout Spacing="4">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Mavi (Blue)" FontSize="14" FontAttributes="Bold" TextColor="#2563EB" />
+                            <Label x:Name="lblMavi" Grid.Column="1" Text="110" FontSize="15" FontAttributes="Bold" TextColor="#2563EB" />
+                        </Grid>
+                        <Slider x:Name="sliderMavi"
+                                Minimum="0"
+                                Maximum="255"
+                                Value="110"
+                                MinimumTrackColor="#2563EB"
+                                ThumbColor="#2563EB"
+                                ValueChanged="OnRenkDegisti" />
+                    </VerticalStackLayout>
+
+                    <!-- Oluşturulan #RRGGBB Renk Kodu Alanı -->
+                    <Border BackgroundColor="#F8FAFC"
+                            Stroke="#CBD5E1"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="14">
+                        <Label x:Name="lblRenkKodu"
+                               Text="#0F766E"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               TextColor="#0F172A"
+                               HorizontalTextAlignment="Center" />
+                    </Border>
+
+                    <!-- Kopyala ve Rastgele Renk Butonları -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <Button Grid.Column="0"
+                                Text="Kopyala"
+                                Clicked="OnKopyalaClicked"
+                                BackgroundColor="#0F766E"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                CornerRadius="12"
+                                HeightRequest="48" />
+
+                        <Button Grid.Column="1"
+                                Text="Rastgele Renk"
+                                Clicked="OnRastgeleRenkClicked"
+                                BackgroundColor="#334155"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                CornerRadius="12"
+                                HeightRequest="48" />
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

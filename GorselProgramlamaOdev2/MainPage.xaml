@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselProgramlamaOdev2.MainPage"
+             Title="Ana Sayfa"
+             BackgroundColor="#F1F5F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24"
+                             Spacing="20"
+                             VerticalOptions="Center">
+
+            <!-- Öğrenci Bilgi Kartı -->
+            <Border BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="28,32">
+                <Border.Shadow>
+                    <Shadow Brush="#0F172A" Offset="0,6" Radius="16" Opacity="0.08" />
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="16" HorizontalOptions="Center">
+
+                    <!-- Profil Resmi (Image Kontrolü) -->
+                    <Border Stroke="#0F766E"
+                            StrokeThickness="4"
+                            StrokeShape="RoundRectangle 85"
+                            WidthRequest="170"
+                            HeightRequest="170"
+                            HorizontalOptions="Center">
+                        <Image Source="profil.jpeg"
+                               Aspect="AspectFill"
+                               WidthRequest="170"
+                               HeightRequest="170" />
+                    </Border>
+
+                    <!-- Ad Soyad (Label Kontrolü) -->
+                    <Label Text="Mehmet Emin Erol"
+                           FontSize="26"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A"
+                           HorizontalTextAlignment="Center" />
+
+                    <!-- Bölüm ve Okul Bilgisi -->
+                    <Label Text="Bartın Üniversitesi&#x0a;Bilgisayar Mühendisliği"
+                           FontSize="16"
+                           TextColor="#475569"
+                           HorizontalTextAlignment="Center"
+                           LineHeight="1.3" />
+
+                    <!-- Ödev Rozeti -->
+                    <Border BackgroundColor="#CCFBF1"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="18,8"
+                            HorizontalOptions="Center">
+                        <Label Text="BSM352 Görsel Programlama - ÖDEV 2"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="#0F766E" />
+                    </Border>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Kullanıcı Yönlendirme Bilgi Kartı -->
+            <Border BackgroundColor="#0F766E"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="18,14">
+                <Label Text="Sol üstteki menüden Kredi Hesaplama, VKİ Hesaplama ve Renk Seçici sayfalarına geçiş yapabilirsiniz."
+                       TextColor="White"
+                       FontSize="13"
+                       HorizontalTextAlignment="Center" />
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
